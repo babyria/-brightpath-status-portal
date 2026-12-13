@@ -1,0 +1,17 @@
+name: Validate Status Config
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-json:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON config
+        run: python3 -m json.tool config/services.json
