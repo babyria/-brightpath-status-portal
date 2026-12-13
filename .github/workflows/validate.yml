@@ -1,13 +1,10 @@
-
 name: Validate Status Config
 
-'on':
+on:
   pull_request:
-    branches:
-      - main
+    branches: [main]
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   validate-json:
@@ -19,4 +16,4 @@ jobs:
       - name: Validate config/services.json
         run: |
           python3 -m json.tool config/services.json > /dev/null
-          python3 -c 'import json; data = json.load(open("config/services.json")); assert len(data.get("services", [])) > 0, "No services listed"; print("Validated", len(data["services"]), "services")'
+          python3 -c "import json; data = json.load(open('config/services.json')); assert len(data.get('services', [])) > 0, 'No services listed'; print('Validated', len(data['services']), 'services')"
