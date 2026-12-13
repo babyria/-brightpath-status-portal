@@ -1,0 +1,7 @@
+{
+  "company": "BrightPath Demo",
+  "services": [
+    { "name": "Web Dashboard", "status": "Operational" },
+    { "name": "API Gateway", "status": "Operational" },
+  ]
+} 
