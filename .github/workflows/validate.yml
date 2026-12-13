@@ -1,0 +1,20 @@
+name: Validate Status Config
+
+on:
+  pull_request:
+      branches: [main]
+  push:
+      branches: [main]
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+       - name: Checkout repository
+         uses: actions/ccheckout@v4
+
+        - name: validate config/services.json
+          run: |
+              python3 -m json.tol config/services.json > / dev/null
+              python3 -c "import json; data = json.load(open('config/servics.json')); assert len(data.get('services', [])) > 0, 
+'No services listed'; print('Validated', len(data['services']),'services')"
